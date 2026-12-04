@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SUBSTACK_URL } from '../data/start';
+import { blockTitle, describeSets, pbLines, workLog, type Session } from '../lib/work-log';
+
+const sessions = (await workLog()) ?? [];
+
+// Dates are plain calendar days; format them without shifting time zones.
+const day = (d: string) => new Date(`${d}T12:00:00Z`);
+const fmt = (d: string, o: Intl.DateTimeFormatOptions) => day(d).toLocaleDateString('en-US', { ...o, timeZone: 'UTC' });
+
+// Group sessions by month, newest first.
+const months: { key: string; label: string; sessions: Session[] }[] = [];
+for (const s of sessions) {
+  const key = s.date.slice(0, 7);
+  let m = months.at(-1);
+  if (!m || m.key !== key) {
+    m = { key, label: fmt(s.date, { month: 'long', year: 'numeric' }), sessions: [] };
+    months.push(m);
+  }
+  m.sessions.push(s);
+}
+
+const pbCount = sessions.reduce((n, s) => n + s.pbs.length, 0);
+const first = sessions.at(-1)?.date;
+const hasPb = (s: Session, exercise: string | null) => !!exercise && s.pbs.some((p) => p.exercise === exercise);
+---
+
+<BaseLayout
+  title="Work Log · The Askesis Project"
+  description="Every training session, as logged in the notebook."
+  currentPage="/work-log"
+  minimal>
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" />
+
+  <header class="log-top">
+    <div class="wrapper top-row">
+      <a class="brand" href="/">The Askesis Project</a>
+      <span class="here">Work Log</span>
+    </div>
+  </header>
+
+  <section class="log-hero">
+    <div class="wrapper">
+      <div class="kicker">Work log</div>
+      <h1>The training, as logged.</h1>
+      <p class="sub">Every session from my notebook: what I did, sets, reps and loads, and when a personal best fell.</p>
+      {sessions.length > 0 && (
+        <dl class="totals">
+          <div><dt>Sessions</dt><dd>{sessions.length}</dd></div>
+          <div><dt>Personal bests</dt><dd>{pbCount}</dd></div>
+          {first && <div><dt>Since</dt><dd>{fmt(first, { month: 'short', year: 'numeric' })}</dd></div>}
+        </dl>
+      )}
+    </div>
+  </section>
+
+  <section class="log-body">
+    <div class="wrapper">
+      {sessions.length === 0 && <p class="empty">The log is being written. Check back soon.</p>}
+      {months.map((m) => (
+        <section class="month" aria-labelledby={`m-${m.key}`}>
+          <h2 id={`m-${m.key}`} class="month-label">{m.label}</h2>
+          <ol class="sessions">
+            {m.sessions.map((s) => (
+              <li class="session">
+                <time class="date" datetime={s.date}>
+                  <span class="dow">{fmt(s.date, { weekday: 'short' })}</span>
+                  <span class="dom">{fmt(s.date, { day: 'numeric' })}</span>
+                </time>
+                <div class="session-body">
+                  {s.title && <h3>{s.title}</h3>}
+                  {s.blocks.filter((b) => b.items.length > 0).map((b) => (
+                    <div class="block">
+                      <div class="block-label">{blockTitle(b)}</div>
+                      <ul class="items">
+                        {b.items.map((it) => (
+                          <li>
+                            <span class="ex">
+                              {it.group && <span class="group">{it.group}</span>}
+                              {it.exercise ?? 'Exercise'}
+                              {hasPb(s, it.exercise) && <span class="pb-tag">PB</span>}
+                            </span>
+                            <span class="sets">{describeSets(it.sets)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  {s.pbs.length > 0 && (
+                    <div class="pbs">
+                      <span class="pbs-label">{s.pbs.length === 1 ? 'New best' : 'New bests'}</span>
+                      {pbLines(s.pbs).map((line) => <p>{line}</p>)}
+                    </div>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="log-close">
+    <div class="wrapper close-row">
+      <a class="btn-primary" href={SUBSTACK_URL} target="_blank" rel="noopener">Subscribe →</a>
+      <small class="copyright">© {new Date().getFullYear()} The Askesis Project</small>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .log-top { border-bottom: 1px solid var(--line); }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand, .here { font: 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+  .brand { color: var(--text-muted); text-decoration: none; }
+  .brand:hover { color: var(--text); }
+  .here { color: var(--accent); }
+
+  .log-hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+  .kicker { font: 11px/1.4 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
+  h1 { margin: 0 0 24px; font-family: 'Instrument Serif', 'Newsreader', serif; font-weight: 400; font-size: clamp(46px, 9vw, 84px); line-height: 1.02; letter-spacing: -.02em; }
+  .sub { margin: 0; max-width: 560px; color: var(--text-body); font-size: 19px; line-height: 1.6; }
+  .totals { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 44px 0 0; }
+  .totals dt { font: 10px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 10px; }
+  .totals dd { margin: 0; font-family: 'Instrument Serif', 'Newsreader', serif; font-size: 40px; line-height: 1; }
+
+  .log-body { padding: 24px 0 72px; }
+  .empty { margin: 48px 0; color: var(--text-muted); font-size: 19px; }
+  .month { padding-top: 48px; }
+  .month-label { margin: 0 0 8px; font: 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--text-faint); font-weight: 400; }
+  .sessions { list-style: none; margin: 0; padding: 0; }
+  .session { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .date { display: flex; flex-direction: column; gap: 6px; }
+  .dow { font: 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); }
+  .dom { font-family: 'Instrument Serif', 'Newsreader', serif; font-size: 40px; line-height: .9; }
+  .session-body { min-width: 0; display: grid; gap: 20px; }
+  .session h3 { margin: 0; font-family: 'Instrument Serif', 'Newsreader', serif; font-weight: 400; font-size: 28px; line-height: 1.15; }
+  .block-label { font: 10px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .items li { display: grid; gap: 2px; }
+  .ex { color: var(--text); font-size: 18px; line-height: 1.4; }
+  .group { font: 11px/1 var(--mono); color: var(--text-faint); margin-right: 8px; }
+  .sets { font: 13px/1.5 var(--mono); color: var(--text-body); font-variant-numeric: tabular-nums; }
+  .pb-tag { margin-left: 10px; padding: 2px 6px; border: 1px solid var(--accent); color: var(--accent); font: 9px/1 var(--mono); letter-spacing: .14em; vertical-align: 3px; }
+  .pbs { padding-top: 14px; border-top: 1px dashed var(--line); }
+  .pbs-label { display: block; margin-bottom: 8px; font: 10px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  .pbs p { margin: 0; font: 13px/1.6 var(--mono); color: var(--text-body); }
+
+  .log-close { padding: 64px 0 96px; border-top: 1px solid var(--line); }
+  .close-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 32px; }
+  .copyright { font: 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
+
+  @media (min-width: 760px) {
+    .log-hero { padding: 112px 0 80px; }
+    .session { grid-template-columns: 96px 1fr; gap: 32px; padding: 36px 0; }
+    .items li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: baseline; }
+    .session-body { max-width: 860px; }
+  }
+</style>

@@ -32,6 +32,7 @@ const hasHeading = show(hero.heading);
   <header class="start-top">
     <div class="wrapper top-row">
       <span class="brand">The Askesis Project</span>
+      <a class="top-link" href="/work-log">Work Log</a>
     </div>
   </header>
 
@@ -124,7 +125,9 @@ const hasHeading = show(hero.heading);
 
 <style>
   .start-top { border-bottom: 1px solid var(--line); }
-  .top-row { padding-top: 20px; padding-bottom: 20px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .top-link { font: 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; }
+  .top-link:hover { color: var(--accent); }
   .brand { font: 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
 
   .start-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
