@@ -13,8 +13,8 @@ export const SUBSTACK_URL = 'https://askesisproject.substack.com/subscribe';
 
 export const hero = {
   eyebrow: 'ἄσκησις · áskēsis · to exercise',
-  heading: 'Askesis for me is learning the process of developing discipline.',
-  sub: 'The Askesis Project is a free newsletter that follows how I\'m learning discipline and making myself in my own image. This is done through investigating the self-questioning, meditation, and a physical philosophy.',
+  heading: 'Discipline built through a physical philosophy.',
+  sub: 'The Askesis Project is a free newsletter that follows how I\'m learning discipline and making myself in my own image. This is done through self-questioning, meditation, and a physical philosophy.',
   cta: 'Subscribe',
 };
 
@@ -36,21 +36,34 @@ export const method = {
   intro: 'Being able to notice when a feeling arises allows the player to take action and learn to take actions that change your thoughts for the better.',
   steps: [
     { label: 'Feeling', note: 'A response to stimuli' },
-    { label: 'Thought', note: 'A hubitial tick in response to a feeling' },
+    { label: 'Thought', note: 'A habitual tic in response to a feeling' },
     { label: 'Action', note: 'A rote movement or behavior in response to a thought' },
   ],
 };
 
-export const story = {
+export const story: {
+  visible: boolean;
+  index: string;
+  label?: string;
+  body: string;
+  bridge?: string;
+  after?: string;
+} = {
   visible: true,
   index: '03',
-  label: 'One day in production',
-  // Robert's own text, verbatim. TODO: tighten, add what happened next,
-  // and fix "wait return" before publishing.
-  body: `Mistakes were made, code was over written, and just like that three months of work that had been tested and validated wasn't working on the first day it was deployed to production. It took a few hours of fighting, but once things were back online I could hear the familiar voices in my head, that I was a failure, that I was going to get fired and be broke. That's when I checked in with my body, my shoulders were hunched and my breathing was shallow. I could feel myself going for the usual coping mechanisms, I thought about buying shit I don't need, I thought about picking up my phone and numbing myself with social distractions. What I did instead was wait return my breathing to normal and I got up to move.`,
-  // Robert's bridge line, verbatim. TODO: add what the year of training actually consisted of.
-  bridge: 'I knew to get up and move because I had spent a year building more confidence and courage.',
-  after: 'TODO: what happened next, even if small.',
+  label: 'From Punishment to Joy and Exploration',
+  body: `I used to have what I can only describe as a "Catholic" relationship with physical effort. For years hard workouts were a form of punishment designed to
+  make up for my lack of discipline, financial, personal, and spiritual. My outlook was built on the idea that I was a terrible person and I held 
+  out the hope that I would find self love and personal validation through hard work. I would get fit, but it wouldn't last and I would eventually burn out, find something new
+  and start the cycle over again. 
+  
+  It wasn't until the summer of 2025 that my mind started to shift. My body was breaking down, old folks were confusing me for one of them and I was in a constant state of 
+  near disaster. I decided to start again, but instead of using the the work to punsish myself, I started using it to build a new self. Then, with the help of a good coach, I started
+  to connect physical effort to mental and emotional states; I finally started to understand how I could use effort to improve both my mental and physical state. Effort went from a form of punishment, to an expression of joy and exploration.
+  
+  The Askesis Project is my document of that continuing transformation. I hope that others can relate to what I've learned and what I'm doing 
+  and learn to change their own lives.`,
+ 
 };
 
 export const closing = {

@@ -1,0 +1,20 @@
+# Rebuild the site every morning so the "Latest from the newsletter" section
+# picks up new Substack posts. It calls a Vercel deploy hook for main; the
+# hook URL is stored in the VERCEL_DEPLOY_HOOK repository secret.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 13 * * *' # 13:00 UTC, early morning in the US
+  workflow_dispatch: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK secret is not set" >&2; exit 1; fi
+          curl -fsS -X POST "$HOOK"
