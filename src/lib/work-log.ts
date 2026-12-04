@@ -147,7 +147,8 @@ export function describeSets(sets: LoggedSet[]): string {
 
 export function blockTitle(b: LoggedBlock): string {
   const name = b.label || b.kind.charAt(0).toUpperCase() + b.kind.slice(1);
-  if (!b.rounds) return name;
+  // A label the notebook already wrote as rounds ("4 Rounds 30\" each") stands as is.
+  if (!b.rounds || /round/i.test(b.label)) return name;
   const timing = b.work_s ? ` · ${seconds(b.work_s)}${b.rest_s ? ` on / ${seconds(b.rest_s)} off` : ''}` : '';
   return `${name} · ${b.rounds} rounds${timing}`;
 }
