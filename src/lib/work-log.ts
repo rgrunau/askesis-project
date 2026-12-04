@@ -137,9 +137,15 @@ export function describeSets(sets: LoggedSet[]): string {
   } else if (sameWork) {
     text = `${done.length} × ${works[0]} @ ${loads.map((l) => l || '—').join(', ')}`;
   } else {
-    text = done.map((s, i) => (loads[i] ? `${works[i]} @ ${loads[i]}` : works[i])).join(', ');
+    // Mixed: the unit follows the last loaded set, so "…, 6 @ 295 lb, 4" never
+    // reads as if the final set were 4 lb.
+    const last = loads.findLastIndex((l) => /\d/.test(l));
+    text = done
+      .map((s, i) => (loads[i] ? `${works[i]} @ ${loads[i]}${i === last && unit ? ` ${unit}` : ''}` : works[i]))
+      .join(', ');
   }
-  if (unit && loads.some((l) => /\d/.test(l))) text += ` ${unit}`;
+  const unitPlaced = !sameWork && !sameLoad;
+  if (unit && !unitPlaced && loads.some((l) => /\d/.test(l))) text += ` ${unit}`;
   text += each;
   if (missed) text += ` (${missed} missed)`;
   return text.trim();
