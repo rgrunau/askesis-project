@@ -112,9 +112,12 @@ const hasHeading = show(hero.heading);
   )}
 
   <section class="start-close">
-    <div class="wrapper narrow">
+    <div class="wrapper">
       {hasCloseNote && <p class:list={['close-note', { todo: isTodo(closing.note) }]}>{closing.note}</p>}
-      <a class="btn-primary" href={SUBSTACK_URL} target="_blank" rel="noopener">{closing.cta} →</a>
+      <div class="close-row">
+        <a class="btn-primary" href={SUBSTACK_URL} target="_blank" rel="noopener">{closing.cta} →</a>
+        <small class="copyright">© {new Date().getFullYear()} The Askesis Project</small>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -171,6 +174,8 @@ const hasHeading = show(hero.heading);
   .latest-link:hover { color: var(--text); }
 
   .start-close { padding: 84px 0 96px; }
+  .close-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 32px; }
+  .copyright { font: 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
   .close-note { margin: 0 0 32px; max-width: 540px; color: var(--text-body); font-size: 19px; line-height: 1.6; }
 
   /* Placeholders for unwritten copy: visible on purpose. */
