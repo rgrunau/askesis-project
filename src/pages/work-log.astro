@@ -37,14 +37,6 @@ for (const s of sessions) {
     </div>
   </header>
 
-  <section class="log-hero">
-    <div class="wrapper">
-      <div class="kicker">Work log</div>
-      <h1>The training, as logged.</h1>
-      <p class="sub">Every session from my notebook, as I wrote it down.</p>
-    </div>
-  </section>
-
   <section class="log-body">
     <div class="wrapper">
       {sessions.length === 0 && <p class="empty">The log is being written. Check back soon.</p>}
@@ -83,12 +75,8 @@ for (const s of sessions) {
   .brand:hover { color: var(--text); }
   .here { color: var(--accent); }
 
-  .log-hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
-  .kicker { font: 11px/1.4 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
-  h1 { margin: 0 0 24px; font-family: 'Instrument Serif', 'Newsreader', serif; font-weight: 400; font-size: clamp(46px, 9vw, 84px); line-height: 1.02; letter-spacing: -.02em; }
-  .sub { margin: 0; max-width: 560px; color: var(--text-body); font-size: 19px; line-height: 1.6; }
 
-  .log-body { padding: 24px 0 72px; }
+  .log-body { padding: 8px 0 72px; }
   .empty { margin: 48px 0; color: var(--text-muted); font-size: 19px; }
   .month { padding-top: 48px; }
   .month-label { margin: 0 0 8px; font: 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--text-faint); font-weight: 400; }
@@ -104,8 +92,7 @@ for (const s of sessions) {
   .copyright { font: 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
 
   @media (min-width: 760px) {
-    .log-hero { padding: 112px 0 80px; }
-    .session { grid-template-columns: 96px 1fr; gap: 32px; padding: 36px 0; }
+      .session { grid-template-columns: 96px 1fr; gap: 32px; padding: 36px 0; }
     .text { max-width: 760px; }
   }
 </style>
