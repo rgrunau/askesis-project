@@ -58,7 +58,7 @@ export const story: {
   and start the cycle over again. 
   
   It wasn't until the summer of 2025 that my mind started to shift. My body was breaking down, old folks were confusing me for one of them and I was in a constant state of 
-  near disaster. I decided to start again, but instead of using the the work to punsish myself, I started using it to build a new self. Then, with the help of a good coach, I started
+  near disaster. I decided to start again, but instead of using the work to punish myself, I started using it to build a new self. Then, with the help of a good coach, I started
   to connect physical effort to mental and emotional states; I finally started to understand how I could use effort to improve both my mental and physical state. Effort went from a form of punishment, to an expression of joy and exploration.
   
   The Askesis Project is my document of that continuing transformation. I hope that others can relate to what I've learned and what I'm doing 
