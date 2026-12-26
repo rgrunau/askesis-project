@@ -1,7 +1,7 @@
 :root {
-  --bg: #1a1714;
-  --bg-rgb: 26, 23, 20;
-  --bg-alt: #201c17;
+  --bg: #0e0d0c;
+  --bg-rgb: 14, 13, 12;
+  --bg-alt: #141210;
   --bg-card: #221e19;
   --bg-card-alt: #1c1815;
   --text: #ece5d6;
@@ -13,7 +13,7 @@
   --accent-strong: #a35c41;
   --cream-hover: #d9d0bd;
   --line: rgba(236,229,214,0.12);
-  --ink: #1a1714;
+  --ink: #0e0d0c;
   --mono: 'Spline Sans Mono', monospace;
 }
 
